@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Armour | Urban Water Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .metric-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .meter.red i { background: #de5261; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-mark"><i class="fa-solid fa-shield-halved"></i></span><span>SMART<br><b>ARMOUR</b></span></a>
+    <nav>
+      <button class="nav-link active" data-view="home"><i class="fa-solid fa-grid-2"></i> Overview</button>
+      <button class="nav-link" data-view="dashboard"><i class="fa-solid fa-tower-broadcast"></i> Live dashboard</button>
+      <button class="nav-link" data-view="alerts"><i class="fa-solid fa-bell"></i> Alerts <span class="badge" id="alert-count">0</span></button>
+      <button class="nav-link" data-view="report"><i class="fa-solid fa-flag"></i> Report issue</button>
+      <button class="nav-link" data-view="locations"><i class="fa-solid fa-location-dot"></i> City network</button>
+      <button class="nav-link" data-view="admin"><i class="fa-solid fa-table-columns"></i> Admin panel</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="connection-dot" id="connection-dot"></span><span id="connection-status">Checking Firebase connection...</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><button class="mobile-menu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><p class="eyebrow">NATIONAL WATER RESILIENCE NETWORK</p><h1 id="page-title">City overview</h1></div><div class="top-actions"><span id="clock"></span><button class="icon-button" aria-label="Notifications" data-view="alerts"><i class="fa-regular fa-bell"></i></button><div class="avatar">AV</div></div></header>
+
+    <section id="home" class="view active">
+      <div class="hero"><div class="hero-copy"><p class="hero-kicker"><span></span> Predict. Protect. Preserve.</p><h2>Water moves.<br><em>We stay ahead.</em></h2><p>Intelligent stormwater infrastructure that gives cities time to breathe when the rain comes down hard.</p><div class="hero-actions"><button class="primary-btn" data-view="dashboard">Open live command center <i class="fa-solid fa-arrow-right"></i></button><button class="text-btn" data-view="report">Report a water issue</button></div></div><div class="hero-visual"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="water-orb"><i class="fa-solid fa-droplet"></i></div><div class="orbit-label l1">SENSOR GRID<br><b>98.7% LIVE</b></div><div class="orbit-label l2">RAIN CELL<br><b>TRACKED</b></div></div></div>
+      <div class="stats-grid"><article><i class="fa-solid fa-shield-heart"></i><div><strong>98.7%</strong><span>Network uptime</span></div></article><article><i class="fa-solid fa-cloud-rain"></i><div><strong id="home-rain">12 mm</strong><span>Rainfall today</span></div></article><article><i class="fa-solid fa-water"></i><div><strong>4.2M L</strong><span>Water retained</span></div></article><article><i class="fa-solid fa-location-crosshairs"></i><div><strong>24</strong><span>Active locations</span></div></article></div>
+      <section class="process-section"><div><p class="eyebrow">HOW IT WORKS</p><h2>Every drop has a better route.</h2></div><div class="process"><div><i class="fa-solid fa-cloud-showers-heavy"></i><b>Rain</b><span>Capture</span></div><i class="fa-solid fa-arrow-right-long"></i><div><i class="fa-solid fa-filter"></i><b>Filter</b><span>Clean</span></div><i class="fa-solid fa-arrow-right-long"></i><div><i class="fa-solid fa-database"></i><b>Store</b><span>Buffer</span></div><i class="fa-solid fa-arrow-right-long"></i><div><i class="fa-solid fa-microchip"></i><b>Monitor</b><span>Predict</span></div><i class="fa-solid fa-arrow-right-long"></i><div><i class="fa-solid fa-arrow-up-from-water-pump"></i><b>Release</b><span>Protect</span></div></div></section>
+    </section>
+
+    <section id="dashboard" class="view">
+      <div class="command-bar"><div><span class="live-pill"><i></i> LIVE</span><span id="firebase-status-mobile" class="firebase-state">Checking Firebase...</span><span id="last-sensor-update">Waiting for sensor data...</span></div><div class="simulation-controls"><button id="heavy-rain" class="danger-btn"><i class="fa-solid fa-cloud-bolt"></i> Simulate heavy rain</button><button id="recovery" class="secondary-btn"><i class="fa-solid fa-arrow-rotate-left"></i> Drainage recovery</button></div></div>
+      <article id="ai-panel" class="ai-panel normal"><div class="ai-icon"><i class="fa-solid fa-brain"></i></div><div class="ai-summary"><p class="eyebrow">AI FLOOD FORECAST</p><h3><span id="ai-risk">Normal</span> risk <small id="ai-model">Risk engine v1</small></h3><p id="ai-recommendation">Assessing live sensor conditions...</p></div><div class="ai-stat"><strong id="ai-probability">0%</strong><span>Flood probability</span></div><div class="ai-stat"><strong id="ai-water-prediction">0%</strong><span>Predicted water level</span></div><div class="ai-stat"><strong id="ai-time">--</strong><span>Forecast horizon</span></div></article>
+      <div class="metric-grid">
+        <article class="metric-card"><span>Water level</span><strong id="water-level">58<small>%</small></strong><div class="meter"><i id="water-meter"></i></div><p><i class="fa-solid fa-arrow-trend-up"></i> <span id="water-status">Stable</span></p></article>
+        <article class="metric-card"><span>Storage capacity</span><strong id="storage">1.45<small> ML</small></strong><div class="meter blue"><i id="storage-meter"></i></div><p>of 2.50 ML total</p></article>
+        <article class="metric-card"><span>Flow rate</span><strong id="flow-rate">41<small> L/s</small></strong><div class="meter teal"><i id="flow-meter"></i></div><p>Optimal outflow</p></article>
+        <article class="metric-card"><span>Rainfall</span><strong id="rainfall">12<small> mm/h</small></strong><div class="meter violet"><i id="rain-meter"></i></div><p>Light precipitation</p></article>
+        <article class="metric-card"><span>Filter blockage</span><strong id="blockage">18<small>%</small></strong><div class="meter orange"><i id="blockage-meter"></i></div><p>Maintenance clear</p></article>
+        <article class="metric-card"><span>Drainage load</span><strong id="drainage">36<small>%</small></strong><div class="meter green"><i id="drainage-meter"></i></div><p>Within safe range</p></article>
+        <article class="metric-card"><span>Drain gas level</span><strong id="gas-level">0<small>%</small></strong><div class="meter red"><i id="gas-meter"></i></div><p id="gas-status">Air quality clear</p></article>
+      </div>
+      <div class="dashboard-grid"><article class="tank-panel"><div class="panel-head"><div><p class="eyebrow">TANK SA-DEL-021</p><h3>Retention reservoir</h3></div><span id="tank-state" class="status normal">Normal</span></div><div class="tank-wrap"><div class="tank"><div class="water" id="tank-water"><span></span></div><div class="tank-scale"><b>100%</b><b>75%</b><b>50%</b><b>25%</b><b>0%</b></div></div><div class="tank-info"><strong id="tank-percent">58%</strong><span>Current fill</span><dl><div><dt>Inflow</dt><dd id="tank-inflow">52 L/s</dd></div><div><dt>Outflow</dt><dd>41 L/s</dd></div></dl></div></div></article><article class="chart-panel"><div class="panel-head"><div><p class="eyebrow">LAST 12 HOURS</p><h3>Water level history</h3></div><select id="chart-select" aria-label="Select chart"><option value="water">Water level</option><option value="rain">Rainfall</option><option value="flow">Flow rate</option><option value="storage">Storage</option></select></div><canvas id="sensor-chart"></canvas></article></div>
+    </section>
+
+    <section id="alerts" class="view"><div class="section-intro"><div><p class="eyebrow">SYSTEM SIGNALS</p><h2>Alert center</h2><p>Prioritized conditions from every monitored unit.</p></div><div class="filter-group"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="critical">Critical</button><button class="filter" data-filter="warning">Warning</button><button class="filter" data-filter="normal">Normal</button></div></div><div id="alerts-list" class="alert-list"></div></section>
+
+    <section id="report" class="view"><div class="form-layout"><div class="form-intro"><p class="eyebrow">CITIZEN SIGNAL</p><h2>Help us see<br>what the city feels.</h2><p>Tell the Smart Armour operations team about flooding, blocked drains, or any water issue in your neighborhood.</p><div class="report-steps"><span><b>01</b> Submitted</span><span><b>02</b> Assigned</span><span><b>03</b> In progress</span><span><b>04</b> Resolved</span></div></div><form id="report-form" class="form-card"><h3>Report an issue</h3><div class="field-grid"><label>Name<input required name="name" placeholder="Your name" /></label><label>Email<input required type="email" name="email" placeholder="you@example.com" /></label><label>Location<input required name="location" placeholder="Area, street or landmark" /></label><label>Issue type<select name="issueType"><option>Waterlogging</option><option>Blocked drain</option><option>Damaged unit</option><option>Water quality</option></select></label><label>Severity<select name="severity"><option>Medium</option><option>Low</option><option>High</option><option>Critical</option></select></label><label>Image<input type="file" name="image" accept="image/*" /></label></div><label>Description<textarea required name="description" placeholder="What is happening? Add details that can help the team." rows="4"></textarea></label><button class="primary-btn" type="submit">Submit report <i class="fa-solid fa-paper-plane"></i></button></form></div></section>
+
+    <section id="locations" class="view"><div class="section-intro"><div><p class="eyebrow">CITY NETWORK</p><h2>Units across India</h2><p>Live status of connected Smart Armour infrastructure.</p></div></div><div class="map-panel"><div class="map-lines"></div><button class="map-point normal p1" data-location="Delhi Sector 21"><span></span>Delhi Sector 21</button><button class="map-point warning p2" data-location="Mumbai Zone 4"><span></span>Mumbai Zone 4</button><button class="map-point critical p3" data-location="Bangalore Tech Park"><span></span>Bangalore Tech Park</button><button class="map-point normal p4" data-location="Pune Riverfront"><span></span>Pune Riverfront</button><div class="map-legend"><span><i class="normal"></i>Normal</span><span><i class="warning"></i>Warning</span><span><i class="critical"></i>Critical</span></div></div><div id="location-detail" class="location-detail">Select a unit to inspect its live status.</div></section>
+
+    <section id="admin" class="view"><div class="section-intro"><div><p class="eyebrow">OPERATIONS CONSOLE</p><h2>Admin dashboard</h2><p>Review citizen signals and incoming messages.</p></div><input id="admin-search" class="search" placeholder="Search reports, feedback, messages" /></div><div class="admin-tabs"><button class="admin-tab active" data-table="reports">Reports</button><button class="admin-tab" data-table="feedback">Feedback</button><button class="admin-tab" data-table="contact">Contact messages</button></div><div class="table-wrap"><table><thead id="admin-head"></thead><tbody id="admin-body"></tbody></table></div></section>
+
+    <section id="footer-forms" class="view"><div class="form-layout compact"><div class="form-intro"><p class="eyebrow">LISTENING POST</p><h2>Stay in the flow.</h2></div><form id="feedback-form" class="form-card"><h3>Share feedback</h3><div class="field-grid"><label>Name<input required name="name" /></label><label>Email<input required type="email" name="email" /></label><label>Category<select name="category"><option>Suggestion</option><option>Complaint</option><option>Feedback</option></select></label></div><label>Message<textarea required name="message" rows="3"></textarea></label><button class="primary-btn">Send feedback</button></form><form id="contact-form" class="form-card"><h3>Contact operations</h3><label>Name<input required name="name" /></label><label>Email<input required type="email" name="email" /></label><label>Message<textarea required name="message" rows="3"></textarea></label><button class="primary-btn">Send message</button></form></div></section>
+  </main>
+  <button class="floating-contact" data-view="footer-forms" title="Feedback & contact"><i class="fa-regular fa-message"></i></button>
+  <div id="modal" class="modal" aria-hidden="true"><div class="modal-content"><button class="modal-close" aria-label="Close">&times;</button><div id="modal-body"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="firebase-config.js"></script><script type="module" src="firebase-client.js"></script><script src="script.js"></script>
+</body>
+</html>

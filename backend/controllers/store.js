@@ -1,0 +1,4 @@
+import { admin, firebaseReady } from '../config/firebase.js';
+const memory={sensors:[],alerts:[],reports:[],feedback:[],contact:[]};
+export const getAll=collection=>async(req,res)=>{try{if(firebaseReady){const snap=await admin.firestore().collection(collection).orderBy('createdAt','desc').get();return res.json(snap.docs.map(d=>({id:d.id,...d.data()})));}res.json(memory[collection]);}catch(error){res.status(500).json({error:error.message});}};
+export const create=collection=>async(req,res)=>{try{const record={...req.body,createdAt:new Date().toISOString()};if(firebaseReady){const doc=await admin.firestore().collection(collection).add(record);return res.status(201).json({id:doc.id,...record});}record.id=`SA-${Date.now()}`;memory[collection].unshift(record);res.status(201).json(record);}catch(error){res.status(500).json({error:error.message});}};

@@ -1,0 +1,6 @@
+// Copy this file to firebase-config.js and fill values from your Firebase project.
+// Keep firebase-config.js out of Git if it contains values you do not want committed.
+window.SMART_ARMOUR_FIREBASE_CONFIG = {
+  apiKey: '', authDomain: '', databaseURL: '', projectId: '', storageBucket: '',
+  messagingSenderId: '', appId: '', measurementId: ''
+};

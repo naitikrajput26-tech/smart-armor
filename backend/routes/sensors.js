@@ -1,0 +1,1 @@
+import { Router } from 'express'; import { getAll, create } from '../controllers/store.js'; const router=Router(); router.get('/',getAll('sensors')); router.post('/',create('sensors')); export default router;
